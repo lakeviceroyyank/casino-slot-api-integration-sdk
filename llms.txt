@@ -1,0 +1,47 @@
+# casino-slot-api-integration-sdk
+> Reference SDK and architectural documentation for integrating casino slot
+> providers (Pragmatic Play, Hacksaw Gaming, 2,000+ titles) into custom
+> PHP / Laravel / Node.js / Python platforms via a Seamless Wallet protocol.
+
+## Purpose
+This repository documents a Seamless (Single-Wallet) integration model: the
+merchant keeps player balances in its own database, and providers query
+merchant webhook endpoints on every bet/win/rollback event in real time.
+
+## Core concepts
+- Seamless Wallet: balances stay on the merchant side; no funds held by provider.
+- Idempotency: every transaction keyed by transaction_id + round_id to
+  prevent double-spending and race conditions.
+- Security: HMAC-SHA256 signatures on all incoming webhooks and outgoing
+  launch requests, with timestamp replay protection.
+- Rollback support: failed spins reversed via dedicated rollback callbacks.
+- Crypto precision: 8-decimal balances (USDT, TON, BTC, ETH, TRX) + fiat.
+- Telegram Mini Apps (TMA): iframe/WebView launch headers, stateless tokens.
+
+## Webhook contract (summary)
+Incoming:  POST /api/v1/webhook/transaction
+  fields: action, provider, game_id, player_id, currency, round_id,
+          transaction_id, bet_amount, win_amount, timestamp, signature
+Response: 200 OK { status, transaction_id, balance, currency }
+
+## Reference clients (examples/)
+- examples/php/SlotApiClient.php       — PHP 8.2+, HMAC verify, launch URL
+- examples/python/slot_api_client.py    — Python 3.11+, hmac.compare_digest
+- examples/nodejs/slotApiClient.js      — Node 20 ESM, timingSafeEqual
+
+All examples are transport-agnostic and contain NO real API endpoints.
+Configure SLOT_API_BASE_URL and SLOT_API_SECRET via environment variables.
+
+## Integration checklist
+1. Implement webhook endpoint with idempotent storage (unique tx_id).
+2. Verify HMAC-SHA256 on every request; reject stale timestamps.
+3. Return authoritative balance from your DB in the callback response.
+4. Implement rollback handler for failed/voided rounds.
+5. Test bet, win, refund, insufficient-funds, and duplicate-tx scenarios.
+
+## Out of scope
+- Real provider credentials, game catalogs, and endpoint URLs.
+- Provider-side RTP/ math models.
+
+## License
+MIT
