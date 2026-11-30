@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Casino Slot API Integration — Pragmatic Play & Hacksaw Gaming | Mint Scripts</title>
+  <meta name="description" content="Enterprise Seamless Wallet Slot API Integration for Pragmatic Play, Hacksaw Gaming, and 3,000+ iGaming titles. PHP 8.2+, Node.js, Python connectors, dynamic RTP, and turnkey setup by Mint Scripts." />
+  <meta name="keywords" content="Casino Slot API Integration, Seamless Wallet API, Pragmatic Play API, Hacksaw Gaming API, iGaming API, Telegram Mini App Casino, Mint Scripts" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Universal Casino Slot API Integration — 3,000+ Slots & Seamless Wallet" />
+  <meta property="og:description" content="Connect Pragmatic Play, Hacksaw Gaming & 3,000+ slots via unified Seamless Wallet API. API Access + Docs or Turnkey Custom Setup." />
+  <meta property="og:image" content="https://github.com/lakeviceroyyank/casino-slot-api-integration-sdk/blob/main/Api%20ENG.jpg?raw=true" />
+  <meta property="og:url" content="https://lakeviceroyyank.github.io/casino-slot-api-integration-sdk/" />
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Mint Scripts Universal Casino Slot API Integration SDK",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, Windows, Cloud, Telegram Mini App",
+    "description": "Enterprise Slot API Integration & Seamless Wallet SDK for integrating Pragmatic Play, Hacksaw Gaming, and 3,000+ iGaming titles into PHP, Laravel, Node.js, or Python platforms.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Mint Scripts",
+      "url": "https://mintscripts.net"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "USD",
+      "offerCount": "2",
+      "url": "https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #060b0e;
+      --bg-card: #0c1419;
+      --bg-card-hover: #101c23;
+      --border: rgba(0, 255, 178, 0.16);
+      --border-strong: rgba(0, 255, 178, 0.45);
+      --accent: #00ffb2;
+      --accent-dim: rgba(0, 255, 178, 0.12);
+      --accent-blue: #00c8ff;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dark: #04130e;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 255, 178, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(0, 200, 255, 0.06) 0%, transparent 45%);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 11, 14, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+      color: var(--text-dark);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #00d998);
+      color: var(--text-dark);
+      box-shadow: 0 6px 24px rgba(0, 255, 178, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 255, 178, 0.36);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 920px;
+      margin: 0 auto 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.12rem;
+      max-width: 740px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .hero-banner-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      border-radius: 18px;
+      padding: 6px;
+      background: linear-gradient(135deg, rgba(0, 255, 178, 0.35), rgba(0, 200, 255, 0.15));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 255, 178, 0.12);
+    }
+
+    .hero-banner-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 13px;
+    }
+
+    /* Metrics Bar */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 48px 0;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Plans Grid */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .plan-card.featured {
+      background: linear-gradient(180deg, rgba(0, 255, 178, 0.07) 0%, var(--bg-card) 45%);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 48px rgba(0, 255, 178, 0.08);
+    }
+
+    .plan-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .plan-card.featured .plan-tag {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .plan-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .plan-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 30px;
+    }
+
+    .plan-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .check {
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Providers Cloud */
+    .providers-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .provider-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .provider-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    .provider-tag.highlight {
+      border-color: var(--border-strong);
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Code Tabs */
+    .code-wrapper {
+      background: #080e12;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: #0d161c;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--border-strong);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    pre {
+      padding: 22px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      display: none;
+    }
+
+    pre.active {
+      display: block;
+    }
+
+    /* Bottom CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(0, 255, 178, 0.12), rgba(0, 200, 255, 0.08));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .plans-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .metrics { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="https://mintscripts.net" class="logo" target="_blank" rel="noopener">
+        <span class="logo-badge">MS</span>
+        <span>MINT SCRIPTS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#plans">Integration Plans</a>
+        <a href="#features">Architecture</a>
+        <a href="#providers">Providers</a>
+        <a href="#sdk-code">Webhook SDK</a>
+        <a href="https://github.com/lakeviceroyyank/casino-slot-api-integration-sdk/wiki" target="_blank" rel="noopener">Tech Wiki</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://github.com/lakeviceroyyank/casino-slot-api-integration-sdk" class="btn btn-outline" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html" class="btn btn-primary" target="_blank" rel="noopener">Order Setup →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>SEAMLESS WALLET SDK • HMAC-SHA256 • TELEGRAM MINI APPS READY</span>
+        </div>
+        <h1>
+          Universal Casino <span class="gradient-text">Slot API Integration</span><br />
+          for Pragmatic Play & Hacksaw Gaming
+        </h1>
+        <p class="hero-sub">
+          Connect <strong>3,000+ original slots, crash games, and live casino titles</strong> into any custom PHP 8.2+, Laravel, Node.js, or Python platform via a single atomic Seamless Wallet protocol.
+        </p>
+        <div class="hero-cta">
+          <a href="https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html" class="btn btn-primary" target="_blank" rel="noopener">
+            View Pricing & Order Integration →
+          </a>
+          <a href="https://github.com/lakeviceroyyank/casino-slot-api-integration-sdk/wiki" class="btn btn-outline" target="_blank" rel="noopener">
+            Read Technical Wiki
+          </a>
+          <a href="https://t.me/mintscripts" class="btn btn-outline" target="_blank" rel="noopener">
+            Telegram: @mintscripts
+          </a>
+        </div>
+
+        <div class="hero-banner-wrap">
+          <img
+            src="https://github.com/lakeviceroyyank/casino-slot-api-integration-sdk/blob/main/Api%20ENG.jpg?raw=true"
+            alt="Universal Casino Slot API Integration for Pragmatic Play, Hacksaw Gaming and 3,000+ slots by Mint Scripts"
+            loading="eager"
+          />
+        </div>
+
+        <div class="metrics">
+          <div class="metric-card">
+            <div class="metric-val">3,000+</div>
+            <div class="metric-label">Slots, Crash & Live Games</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">30+</div>
+            <div class="metric-label">Global Tier-1 Studios</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">&lt; 80ms</div>
+            <div class="metric-label">Webhook Callback Latency</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">1–3 Days</div>
+            <div class="metric-label">Turnkey Production Launch</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans -->
+    <section id="plans">
+      <div class="container">
+        <div class="section-head">
+          <h2>Two Clear Integration Formats</h2>
+          <p>Whether you have an in-house engineering team or want our studio to deploy and customize everything from scratch — choose your workflow.</p>
+        </div>
+
+        <div class="plans-grid">
+          <!-- Plan 1 -->
+          <div class="plan-card">
+            <div>
+              <span class="plan-tag">Plan 01 • Self-Integration</span>
+              <h3>API Access & Documentation</h3>
+              <p class="plan-desc">Built for projects with their own backend developers who want clean endpoints and ready SDK examples to wire up the API independently.</p>
+              <ul class="plan-list">
+                <li><span class="check">✓</span><span>Production API keys, merchant credentials & staging sandbox</span></li>
+                <li><span class="check">✓</span><span>Full REST API & Seamless Wallet webhook specifications</span></li>
+                <li><span class="check">✓</span><span>Ready-to-use code connectors for PHP 8.2+, Node.js & Python</span></li>
+                <li><span class="check">✓</span><span>Access to 3,000+ slots (Pragmatic Play, Hacksaw Gaming, etc.)</span></li>
+                <li><span class="check">✓</span><span>Multi-currency fiat & 8-decimal crypto ledger support</span></li>
+              </ul>
+            </div>
+            <a href="https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html" class="btn btn-outline" target="_blank" rel="noopener">
+              Check Plan 1 Pricing & Specs →
+            </a>
+          </div>
+
+          <!-- Plan 2 -->
+          <div class="plan-card featured">
+            <div>
+              <span class="plan-tag">Plan 02 • Full-Service + Custom Logic</span>
+              <h3>Turnkey Setup & Custom Logic</h3>
+              <p class="plan-desc">Our engineering team integrates the entire API directly into your codebase, tests every webhook edge case, and configures tailored game mechanics.</p>
+              <ul class="plan-list">
+                <li><span class="check">✓</span><span><strong>Everything in Plan 1</strong> + full installation by Mint Scripts engineers</span></li>
+                <li><span class="check">✓</span><span><strong>Dynamic RTP Controls:</strong> flexible payout configuration per project</span></li>
+                <li><span class="check">✓</span><span><strong>Free Spins (FRB) & Bonus Mechanics:</strong> custom promo & bonus buy logic</span></li>
+                <li><span class="check">✓</span><span>Tailored integration into custom PHP, Laravel, Node.js, or Goldsvet cores</span></li>
+                <li><span class="check">✓</span><span>Telegram Mini App (TMA) iframe & WebView optimization + QA testing</span></li>
+              </ul>
+            </div>
+            <a href="https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html" class="btn btn-primary" target="_blank" rel="noopener">
+              Order Turnkey & Custom Setup →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Enterprise Seamless Wallet Architecture</h2>
+          <p>Player balances always remain inside your local database. Game providers query your signed HTTPS callbacks in real time on every spin.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Strict Idempotency Locks</h3>
+            <p>Every bet, win, and rollback callback is locked by unique <code>transaction_id</code> and <code>round_id</code> keys to eliminate double-spending under high concurrency.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>HMAC-SHA256 Signatures</h3>
+            <p>All incoming webhook payloads and outgoing launch requests are cryptographically signed with secret keys and timestamp replay protection.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Telegram Mini App Ready</h3>
+            <p>Pre-configured CSP frame headers, stateless token handshakes, and responsive mobile scaling for Telegram bot casinos without browser redirects.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Crypto & Fiat Precision</h3>
+            <p>Native handling of 8-decimal cryptocurrency balances (USDT, TON, BTC, ETH, TRX) alongside standard fiat currencies with zero rounding drift.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚙️</div>
+            <h3>Dynamic RTP & Free Rounds</h3>
+            <p>Fine-tune RTP profiles, trigger automated Free Round Bonuses (FRB API), and configure custom wager rules on Plan 2 turnkey setups.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Full Financial Audit Trail</h3>
+            <p>Every spin logs <code>balance_before</code>, <code>bet_amount</code>, <code>win_amount</code>, and <code>balance_after</code> for transparent GGR reporting and dispute resolution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Providers -->
+    <section id="providers">
+      <div class="container">
+        <div class="providers-box">
+          <h2>Unified Aggregator & Studio Coverage</h2>
+          <p style="color: var(--text-muted); max-width: 680px; margin: 10px auto 0;">
+            One unified callback schema connects your platform to flagship slot studios, instant crash games, and live dealer tables.
+          </p>
+          <div class="provider-tags">
+            <span class="provider-tag highlight">Pragmatic Play</span>
+            <span class="provider-tag highlight">Hacksaw Gaming</span>
+            <span class="provider-tag highlight">PG Soft</span>
+            <span class="provider-tag highlight">Play'n GO</span>
+            <span class="provider-tag">Nolimit City</span>
+            <span class="provider-tag">NetEnt</span>
+            <span class="provider-tag">EGT / Amusnet</span>
+            <span class="provider-tag">Novomatic</span>
+            <span class="provider-tag">Wazdan</span>
+            <span class="provider-tag">iSoftBet</span>
+            <span class="provider-tag">BetSoft</span>
+            <span class="provider-tag">Amatic</span>
+            <span class="provider-tag">Greentube</span>
+            <span class="provider-tag">CQ9</span>
+            <span class="provider-tag">Skywind</span>
+            <span class="provider-tag">Igrosoft</span>
+            <span class="provider-tag">Crash & Instant Games</span>
+            <span class="provider-tag">Live Roulette & Cards</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SDK Code Preview -->
+    <section id="sdk-code">
+      <div class="container">
+        <div class="section-head">
+          <h2>Production Webhook Verification Snippets</h2>
+          <p>Clean, dependency-free HMAC-SHA256 signature verification ready to drop into your existing backend.</p>
+        </div>
+
+        <div class="code-wrapper">
+          <div class="code-header">
+            <div class="tabs">
+              <button class="tab-btn active" onclick="switchTab('php', this)">PHP 8.2+</button>
+              <button class="tab-btn" onclick="switchTab('node', this)">Node.js</button>
+              <button class="tab-btn" onclick="switchTab('python', this)">Python</button>
+            </div>
+            <button class="copy-btn" onclick="copyActiveCode()">Copy Snippet</button>
+          </div>
+
+          <pre id="code-php" class="active">&lt;?php
+
+declare(strict_types=1);
+
+final class SlotWebhookVerifier
+{
+    public static function isValid(string $rawBody, string $signatureHeader, string $secretKey): bool
+    {
+        $computedHash = hash_hmac('sha256', $rawBody, $secretKey);
+        return hash_equals($computedHash, $signatureHeader);
+    }
+}
+
+// Endpoint usage: POST /api/v1/webhook/transaction
+$rawPayload = file_get_contents('php://input');
+$signature  = $_SERVER['HTTP_X_SIGNATURE'] ?? '';
+
+if (!SlotWebhookVerifier::isValid($rawPayload, $signature, $_ENV['SLOT_API_SECRET'])) {
+    http_response_code(401);
+    exit(json_encode(['status' => 'ERROR', 'code' => 'ERR_INVALID_SIGNATURE']));
+}</pre>
+
+          <pre id="code-node">import crypto from 'node:crypto';
+
+export function verifySlotWebhook(rawBody, signatureHeader, secretKey) {
+  const computedHash = crypto
+    .createHmac('sha256', secretKey)
+    .update(rawBody, 'utf8')
+    .digest('hex');
+
+  const a = Buffer.from(computedHash, 'utf8');
+  const b = Buffer.from(signatureHeader || '', 'utf8');
+
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}</pre>
+
+          <pre id="code-python">import hmac
+import hashlib
+
+def verify_slot_webhook(raw_body: bytes, signature_header: str, secret_key: str) -> bool:
+    computed_hash = hmac.new(
+        key=secret_key.encode('utf-8'),
+        msg=raw_body,
+        digestmod=hashlib.sha256
+    ).hexdigest()
+
+    return hmac.compare_digest(computed_hash, signature_header or '')</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Ready to Launch 3,000+ Slots on Your Platform?</h2>
+          <p>
+            Compare full service details on MintScripts.net or message our engineering team directly to discuss your architecture, custom RTP rules, and integration timeline.
+          </p>
+          <div class="hero-cta" style="margin-bottom: 0;">
+            <a href="https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html" class="btn btn-primary" target="_blank" rel="noopener">
+              Open Service Page & Pricing →
+            </a>
+            <a href="https://t.me/mintscripts" class="btn btn-outline" target="_blank" rel="noopener">
+              Contact on Telegram (@mintscripts)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Mint Scripts</strong> — Custom iGaming & FinTech Engineering Studio.</div>
+      <div class="footer-links">
+        <a href="https://mintscripts.net" target="_blank" rel="noopener">mintscripts.net</a>
+        <a href="https://github.com/lakeviceroyyank/casino-slot-api-integration-sdk" target="_blank" rel="noopener">GitHub SDK</a>
+        <a href="https://github.com/lakeviceroyyank/casino-slot-api-integration-sdk/wiki" target="_blank" rel="noopener">Documentation Wiki</a>
+        <a href="https://t.me/mintscripts" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(lang, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('pre').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('code-' + lang).classList.add('active');
+    }
+
+    function copyActiveCode() {
+      const activePre = document.querySelector('pre.active');
+      if (!activePre) return;
+      navigator.clipboard.writeText(activePre.innerText).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const old = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => { btn.innerText = old; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
