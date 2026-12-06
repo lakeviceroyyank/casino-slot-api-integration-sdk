@@ -3,11 +3,11 @@
 <h1> 🎰 casino-slot-api-integration-sdk </h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=24&duration=2800&pause=800&color=00FFB2&center=true&vCenter=true&width=920&lines=Pragmatic+Play+%26+Hacksaw+Gaming+Slot+API+Integration;Seamless+Wallet+Callbacks+%E2%80%A2+PHP+8.2%2B+%2F+Laravel+%2F+Node.js;3000%2B+Official+Slots+%26+Crash+Games+%E2%80%A2+Low-Latency+Sessions;Custom+Casino+Engine+Connectors+%E2%80%A2+Telegram+Mini+App+Ready" alt="Casino Slot API Integration SDK" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=24&duration=2800&pause=800&color=00FFB2&center=true&vCenter=true&width=920&lines=Pragmatic+Play+%26+Hacksaw+Gaming+Slot+API+Integration;Seamless+Wallet+Callbacks+%E2%80%A2+PHP+8.2%2B+%2F+Laravel+%2F+Node.js;10000%2B+Official+Slots+%26+Crash+Games+%E2%80%A2+Low-Latency+Sessions;Custom+Casino+Engine+Connectors+%E2%80%A2+Telegram+Mini+App+Ready" alt="Casino Slot API Integration SDK" />
 </p>
 
 [![Status](https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge&logo=rocket)](https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html)
-[![Providers](https://img.shields.io/badge/Providers-Pragmatic%20%7C%20Hacksaw%20%7C%203000%2B-00FFB2?style=for-the-badge&logo=gamepad)](https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html)
+[![Providers](https://img.shields.io/badge/Providers-Pragmatic%20%7C%20Hacksaw%20%7C%2010000%2B-00FFB2?style=for-the-badge&logo=gamepad)](https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html)
 [![Architecture](https://img.shields.io/badge/Wallet-Seamless%20REST%20API-blue?style=for-the-badge&logo=php)](https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html)
 [![License](https://img.shields.io/badge/License-MIT%20Open%20Spec-purple?style=for-the-badge)](https://mintscripts.net/en/market/modules/65-podkljuchenie-slotov-pragmatic-play-hacksaw.html)
 
@@ -45,9 +45,8 @@ Connect 3,000+ slots, crash games, and live titles via a unified Seamless Wallet
 
 ## 🔌 Seamless Aggregator Compatibility
 
-The architecture is agnostic and easily integrates with leading global studios and aggregator APIs, including but not limited to:  
-`PG Soft` • `Play'n GO` • `EGT` • `iSoftBet` • `Pragmatic Play` • `NetEnt` • `Novomatic` • `Wazdan` • `CQ9` • `BetSoft` • `Amatic` • `Greentube` • `Igrosoft` • `Skywind` • `Hacksaw Gaming` • `Keno/Card/Roulette Networks` • `Jackpots & Arcade Modules`.
-
+The architecture is agnostic and easily integrates with leading global studios and aggregator APIs, including but not limited to:
+`Pragmatic Play` • `Hacksaw Gaming` • `Nolimit City` • `ELK Studio` • `PG Soft` • `Push Gaming` • `Belatra` • `BGaming` • `Endorphina` • `3 Oaks Gaming` • `100HP Gaming` • `Amatic` • `Evoplay` • `Onlyplay` • `Play'n GO` • `Relax` • `Spinomenal` • `Amusnet` • `RubyPlay` • `Platipus` • `Tom Horn Gaming` • `Gamzix` • `AvatarUX` • `TrueLab` • `SmartSoft` • `Fugaso` • `Print Studios` • `1spin4win` • `Revolver Gaming` • `KA-Gaming` • `Habanero` • `Kalamba Games` • `BF Games` • `Big Time Gaming` • `WorldMatch` • `Barbara Bang` • `Zillion` • `CT Interactive` • `Booming Games` • `Caleta` • `7777 Gaming` • `AmigoGaming` • `Nucleus Gaming` • `Betsoft` • `Gaming Corps` • `Yggdrasil` • `Thunderkick` • `PopiPlay` • `AGT` • `Ela Games` • `Spinmatic` • `Tom Horn Native` • `EGT Digital` • `Spadegaming` • `Keno/Card/Roulette Networks` • `Jackpots & Arcade Modules`.
 
 
 ## 🏗️ Seamless Wallet Architecture & Data Flow
@@ -78,6 +77,48 @@ graph TD
 * **💰 Multi-Currency & Crypto Precision:** Native handling of 8-decimal crypto balances (`USDT`, `TON`, `BTC`, `ETH`, `TRX`) alongside standard fiat currencies without rounding discrepancies.
 * **📊 Full Balance Audit Logging:** Every spin records `balance_before`, `bet_amount`, `win_amount`, `balance_after`, and provider response latency for complete financial transparency.
 
+
+
+## Supported Currencies (165+)
+
+<details>
+<summary>Show currency list</summary>
+
+| | | | | | | | | | | | |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| USD | EUR | RUB | USDT | USDC | UAH | KZT | BYN | UZS | AZN | GEL | AMD |
+| KGS | TJS | TMT | MDL | TRY | BRL | INR | GBP | PLN | CAD | AUD | JPY |
+| KRW | CNY | AED | SAR | IDR | VND | THB | MYR | PHP | MXN | ARS | CLP |
+| COP | PEN | NGN | GHS | NZD | ARK | KES | EGP | BTC | ETH | TON | SOL |
+| TRX | LTC | BNB | DOGE | XRP | CHF | SEK | NOK | DKK | CZK | HUF | RON |
+| BGN | RSD | BAM | MKD | ALL | ISK | HKD | TWD | SGD | ILS | QAR | KWD |
+| BHD | OMR | JOD | PKR | BDT | LKR | NPR | MMK | KHR | LAK | MNT | MAD |
+| DZD | TND | GHS | ZS | UGX | ZMW | ETB | XOF | XAF | MUR | BWP | NAD |
+| AOA | MZN | RWF | XPF | UYU | PYG | BOB | VES | CRC | GTQ | HNL | NIO |
+| PAB | DOP | JMD | TTD | BBD | BSD | BZD | GYD | SRD | XCD | AWG | ANG |
+| BMD | KYD | AFN | IQD | IRR | LBP | SYP | YER | LYD | SDG | SOS | DJF |
+| GNF | KMF | BIF | MGA | MWK | LSL | SZL | SCR | CVE | GMD | SLL | SLE |
+| LRD | MRU | STN | ERN | CDF | BND | MOP | MVR | BTN | FJD | PGK | SBD |
+| TOP | VUV | WST | HTG | CUP | | | | | | | |
+
+</details>
+
+## Supported Languages
+
+<details>
+<summary>Show language list</summary>
+
+| | | | | | | | | | | | |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| EN | RU | UK | KK | KU | ZA | ZK | AH | YB | ET | GK | YT |
+| KR | OT | R | DE | FR | ES | ES-419 | PT | PT-BR | IT | PL | NL |
+| CS | SK | HU | BG | SR | HR | SL | EL | SV | DA | NB | FI |
+| ET | LV | LT | IS | SQ | MK | BS | AR | HE | FA | HI | BN |
+| UR | TA | TE | MR | GU | PA | KN | ML | SI | NE | ZH | ZH-TW |
+| JA | KO | TH | VI | ID | MS | TL | MY | KM | LO | MN | SW |
+| AM | HA | YO | ZU | AF | | | | | | | |
+
+</details>
 
 
 ## 🔌 Webhook API Specification (Quick Reference)
